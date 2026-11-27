@@ -78,7 +78,14 @@ export default defineConfig(({ mode }) => {
                 const name = assetInfo.names?.[0] ?? '';
 
                 if (/\.(woff2?|ttf|otf|eot)$/.test(name)) {
-                  return 'fonts/[name][extname]'
+                  const fontFamily = ['CabinetGrotesk', 'FjallaOne', 'Oswald']
+                      .find((family) => name.startsWith(`${family}-`));
+
+                  if (fontFamily) {
+                      return `fonts/${fontFamily}/[name][extname]`;
+                  }
+
+                  return 'fonts/[name][extname]';
                 }
                 return '[name][extname]'
               },

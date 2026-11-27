@@ -395,56 +395,56 @@ Text Domain: barbecho
 */
 @font-face {
   font-family: "CabinetGrotesk";
-  src: url("./fonts/CabinetGrotesk-Thin.woff2") format("woff2"), url("./fonts/CabinetGrotesk-Thin.woff") format("woff"), url("./fonts/CabinetGrotesk-Thin.ttf") format("truetype");
+  src: url("./fonts/CabinetGrotesk/CabinetGrotesk-Thin.woff2") format("woff2"), url("./fonts/CabinetGrotesk/CabinetGrotesk-Thin.woff") format("woff"), url("./fonts/CabinetGrotesk/CabinetGrotesk-Thin.ttf") format("truetype");
   font-weight: 100;
   font-display: swap;
   font-style: normal;
 }
 @font-face {
   font-family: "CabinetGrotesk";
-  src: url("./fonts/CabinetGrotesk-Extralight.woff2") format("woff2"), url("./fonts/CabinetGrotesk-Extralight.woff") format("woff"), url("./fonts/CabinetGrotesk-Extralight.ttf") format("truetype");
+  src: url("./fonts/CabinetGrotesk/CabinetGrotesk-Extralight.woff2") format("woff2"), url("./fonts/CabinetGrotesk/CabinetGrotesk-Extralight.woff") format("woff"), url("./fonts/CabinetGrotesk/CabinetGrotesk-Extralight.ttf") format("truetype");
   font-weight: 200;
   font-display: swap;
   font-style: normal;
 }
 @font-face {
   font-family: "CabinetGrotesk";
-  src: url("./fonts/CabinetGrotesk-Light.woff2") format("woff2"), url("./fonts/CabinetGrotesk-Light.woff") format("woff"), url("./fonts/CabinetGrotesk-Light.ttf") format("truetype");
+  src: url("./fonts/CabinetGrotesk/CabinetGrotesk-Light.woff2") format("woff2"), url("./fonts/CabinetGrotesk/CabinetGrotesk-Light.woff") format("woff"), url("./fonts/CabinetGrotesk/CabinetGrotesk-Light.ttf") format("truetype");
   font-weight: 300;
   font-display: swap;
   font-style: normal;
 }
 @font-face {
   font-family: "CabinetGrotesk";
-  src: url("./fonts/CabinetGrotesk-Regular.woff2") format("woff2"), url("./fonts/CabinetGrotesk-Regular.woff") format("woff"), url("./fonts/CabinetGrotesk-Regular.ttf") format("truetype");
+  src: url("./fonts/CabinetGrotesk/CabinetGrotesk-Regular.woff2") format("woff2"), url("./fonts/CabinetGrotesk/CabinetGrotesk-Regular.woff") format("woff"), url("./fonts/CabinetGrotesk/CabinetGrotesk-Regular.ttf") format("truetype");
   font-weight: 400;
   font-display: swap;
   font-style: normal;
 }
 @font-face {
   font-family: "CabinetGrotesk";
-  src: url("./fonts/CabinetGrotesk-Medium.woff2") format("woff2"), url("./fonts/CabinetGrotesk-Medium.woff") format("woff"), url("./fonts/CabinetGrotesk-Medium.ttf") format("truetype");
+  src: url("./fonts/CabinetGrotesk/CabinetGrotesk-Medium.woff2") format("woff2"), url("./fonts/CabinetGrotesk/CabinetGrotesk-Medium.woff") format("woff"), url("./fonts/CabinetGrotesk/CabinetGrotesk-Medium.ttf") format("truetype");
   font-weight: 500;
   font-display: swap;
   font-style: normal;
 }
 @font-face {
   font-family: "CabinetGrotesk";
-  src: url("./fonts/CabinetGrotesk-Bold.woff2") format("woff2"), url("./fonts/CabinetGrotesk-Bold.woff") format("woff"), url("./fonts/CabinetGrotesk-Bold.ttf") format("truetype");
+  src: url("./fonts/CabinetGrotesk/CabinetGrotesk-Bold.woff2") format("woff2"), url("./fonts/CabinetGrotesk/CabinetGrotesk-Bold.woff") format("woff"), url("./fonts/CabinetGrotesk/CabinetGrotesk-Bold.ttf") format("truetype");
   font-weight: 700;
   font-display: swap;
   font-style: normal;
 }
 @font-face {
   font-family: "CabinetGrotesk";
-  src: url("./fonts/CabinetGrotesk-Extrabold.woff2") format("woff2"), url("./fonts/CabinetGrotesk-Extrabold.woff") format("woff"), url("./fonts/CabinetGrotesk-Extrabold.ttf") format("truetype");
+  src: url("./fonts/CabinetGrotesk/CabinetGrotesk-Extrabold.woff2") format("woff2"), url("./fonts/CabinetGrotesk/CabinetGrotesk-Extrabold.woff") format("woff"), url("./fonts/CabinetGrotesk/CabinetGrotesk-Extrabold.ttf") format("truetype");
   font-weight: 800;
   font-display: swap;
   font-style: normal;
 }
 @font-face {
   font-family: "CabinetGrotesk";
-  src: url("./fonts/CabinetGrotesk-Black.woff2") format("woff2"), url("./fonts/CabinetGrotesk-Black.woff") format("woff"), url("./fonts/CabinetGrotesk-Black.ttf") format("truetype");
+  src: url("./fonts/CabinetGrotesk/CabinetGrotesk-Black.woff2") format("woff2"), url("./fonts/CabinetGrotesk/CabinetGrotesk-Black.woff") format("woff"), url("./fonts/CabinetGrotesk/CabinetGrotesk-Black.ttf") format("truetype");
   font-weight: 900;
   font-display: swap;
   font-style: normal;
@@ -459,8 +459,57 @@ Text Domain: barbecho
 */
 @font-face {
   font-family: "CabinetGrotesk-Variable";
-  src: url("./fonts/CabinetGrotesk-Variable.woff2") format("woff2"), url("./fonts/CabinetGrotesk-Variable.woff") format("woff"), url("./fonts/CabinetGrotesk-Variable.ttf") format("truetype");
+  src: url("./fonts/CabinetGrotesk/CabinetGrotesk-Variable.woff2") format("woff2"), url("./fonts/CabinetGrotesk/CabinetGrotesk-Variable.woff") format("woff"), url("./fonts/CabinetGrotesk/CabinetGrotesk-Variable.ttf") format("truetype");
   font-weight: 100 900;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Fjalla One";
+  src: url("./fonts/FjallaOne/FjallaOne-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Oswald";
+  src: url("./fonts/Oswald/Oswald-ExtraLight.ttf") format("truetype");
+  font-weight: 200;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Oswald";
+  src: url("./fonts/Oswald/Oswald-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Oswald";
+  src: url("./fonts/Oswald/Oswald-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Oswald";
+  src: url("./fonts/Oswald/Oswald-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Oswald";
+  src: url("./fonts/Oswald/Oswald-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Oswald";
+  src: url("./fonts/Oswald/Oswald-Bold.ttf") format("truetype");
+  font-weight: 700;
   font-display: swap;
   font-style: normal;
 }
