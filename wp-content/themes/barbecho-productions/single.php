@@ -46,7 +46,7 @@
     ?>
     <?php if ($other_news->have_posts()) : ?>
         <section class="news-section post__other-news">
-            <h2 class="news-section__title text-3xl with-leading-slash">Otras noticias</h2>
+            <h2 class="news-section__title text-3xl with-leading-slash">Otras novedades</h2>
 
             <div class="news-section__grid">
                 <?php while ($other_news->have_posts()) : $other_news->the_post(); ?>
