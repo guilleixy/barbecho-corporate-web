@@ -525,7 +525,7 @@ Text Domain: barbecho
 
 body {
   color: #0B0909;
-  font-family: "CabinetGrotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Oswald", "Helvetica Neue", Helvetica, Arial, sans-serif;
   line-height: 1.5;
   min-height: 100dvh;
   text-size-adjust: none;
@@ -2079,7 +2079,7 @@ img .float-center {
  * Fonts
  */
 .font-base {
-  font-family: "CabinetGrotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Oswald", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 .font-alt {
@@ -2300,7 +2300,6 @@ img .float-center {
 }
 
 .news-section {
-  background-color: #D62329;
   color: #0B0909;
   padding: 48px;
 }
@@ -2326,32 +2325,6 @@ img .float-center {
   .news-section__grid {
     grid-template-columns: 1fr;
   }
-}
-
-.news-card {
-  min-width: 0;
-}
-.news-card__link {
-  color: inherit;
-  text-decoration: none;
-}
-.news-card__thumbnail {
-  aspect-ratio: 16/9;
-  margin-bottom: 12px;
-  overflow: hidden;
-}
-.news-card__thumbnail img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.news-card__title {
-  margin: 0;
-}
-.news-card__date {
-  display: block;
-  margin-top: 12px;
-  text-align: right;
 }
 
 .somos {
@@ -2421,6 +2394,40 @@ img .float-center {
     width: 100%;
     padding-inline: 48px;
   }
+}
+
+.news-card {
+  min-width: 0;
+  background-color: #E9E9E9;
+  padding: 12px;
+  aspect-ratio: 5/4;
+}
+.news-card__link {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+.news-card__thumbnail {
+  aspect-ratio: 16/9;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.news-card__thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.news-card__title {
+  margin: 0;
+  font-family: "Fjalla One", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+}
+.news-card__date {
+  display: block;
+  margin: 12px 0;
 }
 
 .layout-grid {
@@ -2665,10 +2672,6 @@ a {
   color: #0B0909;
   text-decoration: none;
 }
-a:hover {
-  text-decoration: underline;
-}
-
 a[href^=tel] {
   font-size: inherit;
   font-family: inherit;
@@ -2689,9 +2692,14 @@ main {
   margin-top: 12dvh;
   min-height: 100dvh;
 }
+main section:not(:first-child) {
+  z-index: 4;
+  position: relative;
+}
 
 .header {
   --header-logo-width: 10dvw;
+  font-family: "Oswald", "Helvetica Neue", Helvetica, Arial, sans-serif;
   height: 12dvh;
   position: fixed;
   top: 0;
@@ -2699,14 +2707,13 @@ main {
   background-color: #D62329;
   color: #0B0909;
   width: 100%;
-  font-weight: 200;
-  padding-bottom: 24px;
+  font-weight: 300;
+  padding-bottom: 12px;
 }
 .header:before {
   content: "";
   width: 4px;
   height: 100%;
-  background-color: #0B0909;
   position: absolute;
   top: 0;
   left: calc(100% - var(--header-logo-width));
@@ -2727,6 +2734,9 @@ main {
   align-items: flex-end;
   justify-content: flex-end;
 }
+.header .header__navigation nav {
+  padding-right: 12px;
+}
 @media screen and (max-width: 1000px) {
   .header .header__navigation {
     display: none;
@@ -2739,9 +2749,12 @@ main {
   }
 }
 .header .header__navigation__logo {
-  font-weight: 400;
+  font-family: "Fjalla One", "Helvetica Neue", Helvetica, Arial, sans-serif;
   width: var(--header-logo-width);
   padding-left: 12px;
+}
+.header .header__navigation__logo:hover a {
+  text-decoration: none;
 }
 
 .footer {
@@ -2888,10 +2901,18 @@ main {
   display: flex;
   align-items: center;
   white-space: nowrap;
-}
-.nav--header > li:not(:last-child)::after {
-  content: "/";
+  position: relative;
   margin-left: 12px;
+  transition: all 0.3s ease-in-out;
+}
+.nav--header > li::after {
+  content: "/";
+  position: absolute;
+  right: 103%;
+  transition: all 0.25s ease-in-out;
+}
+.nav--header > li:hover::after {
+  right: -15%;
 }
 @media screen and (max-width: 1000px) {
   .nav--header ul {
@@ -2933,13 +2954,15 @@ main {
   position: relative;
 }
 .hero__title {
-  font-size: 15rem;
-  font-family: "CabinetGrotesk", "Helvetica Neue", Helvetica, Arial, sans-serif, "Times New Roman", Times, serif;
+  font-size: 18rem;
+  font-family: "Fjalla One", "Helvetica Neue", Helvetica, Arial, sans-serif, "Times New Roman", Times, serif;
   position: relative;
   font-weight: 900;
   z-index: 1;
   white-space: nowrap;
   transform-origin: left;
+  padding-left: 96px;
+  padding-bottom: 12px;
 }
 .hero__top-right {
   position: absolute;
@@ -2972,7 +2995,7 @@ main {
   width: 70%;
   height: 30%;
   transform-origin: top right;
-  z-index: 2;
+  z-index: 1;
   background-color: #D62329;
 }
 .hero__vertical-line {
@@ -2991,7 +3014,7 @@ main {
   left: 0;
   height: 4px;
   background-color: #0B0909;
-  transform-origin: top;
+  transform-origin: right;
   position: absolute;
   display: block;
   top: calc(70% - 4px);
