@@ -6,9 +6,9 @@
         'thumbnail_id' => null,
     ]); ?>
 
-    <section class="news-section news-section--archive">
+    <section class="news-archive-section">
         <?php if (have_posts()) : ?>
-            <div class="news-section__grid">
+            <div class="news-archive-section__grid">
                 <?php while (have_posts()) : the_post(); ?>
                     <?php get_template_part('template-parts/news-card'); ?>
                 <?php endwhile; ?>
