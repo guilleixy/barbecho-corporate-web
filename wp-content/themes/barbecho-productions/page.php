@@ -120,26 +120,12 @@ $featured_projects = get_field('featured-projects');
 
             <div class="news-section__grid">
                 <?php while ($news_query->have_posts()) : $news_query->the_post(); ?>
-                    <article class="news-card">
-                        <a class="news-card__link" href="<?php the_permalink(); ?>">
-                            <?php if (has_post_thumbnail()) : ?>
-                                <div class="news-card__thumbnail">
-                                    <?php the_post_thumbnail('large'); ?>
-                                </div>
-                            <?php endif; ?>
-
-                            <h3 class="news-card__title text-lg"><?php the_title(); ?></h3>
-                        </a>
-
-                        <time class="news-card__date text-xs" datetime="<?php echo esc_attr(get_the_date('c')); ?>">
-                            <?php echo esc_html(get_the_date('d/m/Y')); ?>
-                        </time>
-                    </article>
+                    <?php get_template_part('template-parts/news-card'); ?>
                 <?php endwhile; ?>
             </div>
 
             <div class="news-section__actions">
-                <a class="btn btn--inverse" href="<?php echo esc_url(home_url('/noticias/')); ?>">
+                <a class="btn btn--inverse" href="<?php echo esc_url(home_url('/novedades/')); ?>">
                     Ver más
                 </a>
             </div>
