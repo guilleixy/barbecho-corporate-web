@@ -97,6 +97,13 @@
         flex-direction: column;
         justify-content: space-between;
         height: 100%;
+
+        &:hover,
+        &:focus-visible {
+            .news-card__thumbnail img {
+                transform: scale(1.05);
+            }
+        }
     }
 
     &__thumbnail {
@@ -108,6 +115,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: transform 0.3s ease;
         }
     }
 

@@ -2411,6 +2411,10 @@ img .float-center {
   justify-content: space-between;
   height: 100%;
 }
+.news-card__link:hover .news-card__thumbnail img,
+.news-card__link:focus-visible .news-card__thumbnail img {
+  transform: scale(1.05);
+}
 .news-card__thumbnail {
   aspect-ratio: 16/9;
   margin-bottom: 12px;
@@ -2420,6 +2424,7 @@ img .float-center {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.3s ease;
 }
 .news-card__title {
   margin: 0;
