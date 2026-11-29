@@ -44,7 +44,7 @@ a {
     color: map.get($colors, 'background');
     text-decoration: none;
     &:hover {
-        text-decoration: underline;
+        // text-decoration: underline;
     }
 }
 

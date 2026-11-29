@@ -71,11 +71,21 @@
         display: flex;
         align-items: center;
         white-space: nowrap;
+        position: relative;
+        margin-left: map.get($spacings, 'xs');
+        transition: all 0.3s ease-in-out;
     }
 
-    > li:not(:last-child)::after {
+    > li::after {
         content: "/";
-        margin-left: map.get($spacings, 'xs');
+        position: absolute;
+        right: 103%;
+        transition: all 0.25s ease-in-out;
+    }
+
+
+    > li:hover::after {
+        right: -15%;
     }
 
     @include resp-max($breakpoint-nav) {
