@@ -95,7 +95,6 @@
 }
 
 .news-section {
-    background-color: map.get($colors, 'brand');
     color: map.get($colors, 'background');
     padding: map.get($spacings, 'md');
 
@@ -125,36 +124,5 @@
         &__grid {
             grid-template-columns: 1fr;
         }
-    }
-}
-
-.news-card {
-    min-width: 0;
-
-    &__link {
-        color: inherit;
-        text-decoration: none;
-    }
-
-    &__thumbnail {
-        aspect-ratio: 16 / 9;
-        margin-bottom: map.get($spacings, 'xs');
-        overflow: hidden;
-
-        img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-    }
-
-    &__title {
-        margin: 0;
-    }
-
-    &__date {
-        display: block;
-        margin-top: map.get($spacings, 'xs');
-        text-align: right;
     }
 }

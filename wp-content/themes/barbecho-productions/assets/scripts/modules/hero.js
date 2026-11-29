@@ -8,9 +8,10 @@ const animateHero = (hero) => {
   const title = hero.querySelector('.js-hero-title');
   const lineVertical = hero.querySelector('.js-hero-line-vertical');
   const lineHorizontal = hero.querySelector('.js-hero-line-horizontal');
-  const topRight = hero.querySelector('.js-hero-top-right')
-  const bottomLeft = hero.querySelector('.js-hero-bottom-left')
-  const bottomRight = hero.querySelector('.js-hero-bottom-right')
+  const topRight = hero.querySelector('.js-hero-top-right');
+  const bottomLeft = hero.querySelector('.js-hero-bottom-left');
+  const bottomRight = hero.querySelector('.js-hero-bottom-right');
+  const media = bottomLeft.querySelector('.js-hero-thumbnail');
 
   if (!title) {
     return
@@ -36,7 +37,7 @@ const animateHero = (hero) => {
       trigger: hero,
       start: `top ${headerOffset}px`,
       end: '+=100%',
-      pin: true,
+      pin:  media ? true : false,
       scrub: true,
     }
   });
@@ -54,17 +55,25 @@ const animateHero = (hero) => {
 
 // VERSION CON IMG
 if (lineHorizontal) {
-  intro.to(lineHorizontal, {
-    top: '-0.3%',
-    ease: 'power2.inOut'
-  }, 0.05);
+  if (media) {
+    intro.to(lineHorizontal, {
+      top: '-0.3%',
+      ease: 'power2.inOut'
+    }, 0.05);
+  } else {
+    intro.to(lineHorizontal, { scaleX: 0, ease: 'power2.inOut' }, 0);
+  }
 }
 
   if (lineVertical) {
-    intro.to(lineVertical, {
-      left: `calc(100% - ${headerLogoWidth})`,
-      ease: 'power2.inOut'
-    }, 0.05);
+    if (media) {
+      intro.to(lineVertical, {
+        left: `calc(100% - ${headerLogoWidth})`,
+        ease: 'power2.inOut'
+      }, 0.05);
+    } else {
+      intro.to(lineVertical, { y: 500, ease: 'power2.inOut' }, 0);
+    }
   }
 
   // if (split.chars) {
@@ -85,7 +94,7 @@ if (lineHorizontal) {
 
   if (title) {
     intro.to(title, {
-      y: 1300,
+      y: 650,
       // x: -1000,
       ease: 'none',
     }, 0)
@@ -143,7 +152,6 @@ const animateClaimSection = () => {
       end: '+=300%',
       pin: true,
       scrub: true,
-      markers: true,
       onEnter: () => {
         gsap.set(images, { opacity: 0 });
         gsap.set(images[0], { opacity: 1 });

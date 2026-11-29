@@ -4,6 +4,7 @@
 .header {
 	// padding: $base-spacing-unit 0;
 	--header-logo-width: #{$header-logo-width};
+	font-family: $base-font-family;
 	height: $header-height;
 	position: fixed;
 	top: 0;
@@ -11,14 +12,14 @@
 	background-color: map.get($colors, 'brand');
 	color: map.get($colors, 'background');
 	width: 100%;
-	font-weight: 200;
-	padding-bottom: map.get($spacings, 'sm');
+	font-weight: 300;
+	padding-bottom: map.get($spacings, 'xs');
 
 	&:before {
 		content: "";
 		width: $line-width;
 		height: 100%;
-		background-color: map.get($colors, 'background');
+		// background-color: map.get($colors, 'background');
 		position: absolute;
 		top: 0;
 		left: calc(100% - var(--header-logo-width));
@@ -39,6 +40,9 @@
 		height: 100%;
 		align-items: flex-end;
 		justify-content: flex-end;
+		nav {
+		    padding-right: map.get($spacings, 'xs');
+		}
 		@include resp-max($breakpoint-nav) {
 			display: none;
 			position: fixed;
@@ -51,9 +55,12 @@
 			}
 		}
 		&__logo{
-		    font-weight: 400;
+		    font-family: $header-font-family;
 		    width: var(--header-logo-width);
 			padding-left: map.get($spacings, 'xs');
+			&:hover a{
+			    text-decoration: none;
+			}
 		}
 	}
 }

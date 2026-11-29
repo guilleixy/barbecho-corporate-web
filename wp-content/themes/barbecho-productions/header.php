@@ -10,9 +10,9 @@
         <header class="header" role="banner">
             <div class="header__navigation gap-xs">
                 <nav role="navigation">
-                    <?php wp_nav_menu(['theme_location' => 'header', 'menu_class' => 'nav nav--header text-xl']); ?>
+                    <?php wp_nav_menu(['theme_location' => 'header', 'menu_class' => 'nav nav--header text-2xl']); ?>
                 </nav>
-                <div class="header__navigation__logo text-xl">
+                <div class="header__navigation__logo text-3xl">
                     <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="header__logo">
                         barbecho
                     </a>

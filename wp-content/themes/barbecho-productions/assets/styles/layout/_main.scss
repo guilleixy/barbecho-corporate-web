@@ -3,4 +3,8 @@
 main {
     margin-top: $header-height;
     min-height: 100dvh;
+    section:not(:first-child) {
+        z-index: 4;
+        position: relative;
+    }
 }
