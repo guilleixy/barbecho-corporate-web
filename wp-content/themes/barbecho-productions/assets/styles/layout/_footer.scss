@@ -4,4 +4,41 @@
 .footer {
 	background-color: map.get($colors, 'background');
 	color: map.get($colors, 'base');
+	min-height: 35dvh;
+	display: flex;
+	flex-direction: column;
+	font-family: $header-font-family;
+    ul {
+   	    display: flex;
+  		flex-direction: column;
+        list-style: none;
+    }
+	&__socials {
+	    display: flex;
+		justify-content: flex-end;
+		text-align: right;
+	}
+	&__content {
+	    display: flex;
+		justify-content: space-between;
+		&__contact {
+		    text-align: right;
+			max-width: 20%;
+		}
+	}
+	a {
+	    color: map.get($colors, 'base');
+	}
+	&__title {
+	align-items: flex-end;
+	display: flex;
+	    &__header {
+			font-family: $header-font-family;
+			color: map.get($colors, 'brand');
+			font-size: 17rem;
+		}
+		&__text {
+			transform: translateY(-70px);
+		}
+	}
 }
