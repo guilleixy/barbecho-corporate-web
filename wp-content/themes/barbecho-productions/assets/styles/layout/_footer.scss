@@ -8,7 +8,9 @@
 	display: flex;
 	flex-direction: column;
 	font-family: $header-font-family;
-    ul {
+    padding: map.get($spacings, 'md');
+    gap: map.get($spacings, 'md');;
+	ul {
    	    display: flex;
   		flex-direction: column;
         list-style: none;

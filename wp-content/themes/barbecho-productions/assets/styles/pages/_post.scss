@@ -42,6 +42,8 @@
     &__content {
         //        width: 100%;
         background-color: map.get($colors, 'base');
+        padding: map.get($spacings, 'xs') map.get($spacings, 'lg');
+        min-height: 50dvh;
     }
 
     &__content-inner {

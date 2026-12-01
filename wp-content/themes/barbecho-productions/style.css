@@ -2363,6 +2363,8 @@ img .float-center {
 }
 .post__content {
   background-color: #E9E9E9;
+  padding: 12px 72px;
+  min-height: 50dvh;
 }
 .post__content-inner {
   width: min(60%, 1200px);
@@ -2779,6 +2781,8 @@ main section:not(:first-child) {
   display: flex;
   flex-direction: column;
   font-family: "Fjalla One", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding: 48px;
+  gap: 48px;
 }
 .footer ul {
   display: flex;

@@ -73,6 +73,7 @@ if (lineHorizontal) {
       }, 0.05);
     } else {
       intro.to(lineVertical, { y: 500, ease: 'power2.inOut' }, 0);
+      intro.to(lineVertical, { scaleY: 1.25, ease: 'power2.inOut' }, 0);
     }
   }
 
