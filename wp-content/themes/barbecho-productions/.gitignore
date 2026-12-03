@@ -7,3 +7,8 @@ assets/sass/vendor
 *.map
 **/*.map
 yarn.lock
+
+# Archivos compilados por Vite (los genera el CI en cada deploy)
+/style.css
+/css/
+/js/
