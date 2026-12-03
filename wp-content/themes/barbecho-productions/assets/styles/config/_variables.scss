@@ -71,6 +71,18 @@ $colors: (
  */
 
  $font-sizes: (
+    '9xl': (
+        'font-size': $base-font-size + 92,
+        'line-height': 1,
+    ),
+    '8xl': (
+        'font-size': $base-font-size + 80,
+        'line-height': 1,
+    ),
+    '7xl': (
+        'font-size': $base-font-size + 68,
+        'line-height': 1,
+    ),
     '6xl': (
         'font-size': $base-font-size + 56,
         'line-height': 1,
