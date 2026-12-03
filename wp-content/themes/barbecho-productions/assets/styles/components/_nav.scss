@@ -80,12 +80,19 @@
         content: "/";
         position: absolute;
         right: 103%;
+        pointer-events: none;
         transition: all 0.25s ease-in-out;
     }
 
 
     > li:hover::after {
         right: -15%;
+    }
+
+    > .current-menu-item > a,
+    > .current-menu-ancestor > a,
+    > .current-menu-parent > a {
+        font-weight: 400;
     }
 
     @include resp-max($breakpoint-nav) {
