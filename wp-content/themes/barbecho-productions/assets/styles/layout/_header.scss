@@ -32,6 +32,7 @@
 		background-color: map.get($colors, 'background');
 		width: 100%;
 		position: absolute;
+		left: 0;
 		bottom: 0;
 	}
 	display: flex;
