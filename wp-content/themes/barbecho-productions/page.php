@@ -109,7 +109,7 @@ $featured_projects = get_field('featured-projects');
                         <div class="project-showcase__thumbnail">
                             <div class="project-showcase__thumbnail__wrapper">
                                 <?php if ( $is_video ) : ?>
-                                    <video src="<?php echo esc_url( $att_url ); ?>" autoplay muted loop playsinline class="miniatura-video" style="max-width:100%; height:auto;"></video>
+                                    <video src="<?php echo esc_url( $att_url ); ?>" autoplay muted loop playsinline class="miniatura-video"></video>
                                 <?php else : ?>
                                     <?php
                                     echo wp_get_attachment_image( $miniatura_id, 'medium', false, array( 'class' => 'miniatura-imagen' ) );

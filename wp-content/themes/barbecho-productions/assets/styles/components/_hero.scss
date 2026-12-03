@@ -2,10 +2,14 @@
 @use '../config/' as *;
 
 .hero {
+    // The media box keeps a 16:9 ratio and scales with the viewport (limited by
+    // width and height), so the grid never gets distorted on any screen.
+    --hero-media-h: clamp(110px, min(12.5vw, 32dvh), 260px);
+    --hero-media-w: calc(var(--hero-media-h) * 16 / 9);
     height: calc(100dvh - $header-height);
     position: relative;
     &__title {
-        font-size: 18rem;
+        font-size: clamp(6rem, min(18vw, 40dvh), 18rem);
         font-family: $header-font-family, 'Times New Roman', Times, serif;
         position: relative;
         font-weight: 900;
@@ -20,8 +24,8 @@
         position: absolute;
         top: 0;
         right: 0;
-        width: 70%;
-        height: 70%;
+        width: calc(100% - var(--hero-media-w));
+        height: calc(100% - var(--hero-media-h));
         z-index: 1;
         &__wrapper{
             width: 100%;
@@ -35,19 +39,19 @@
 
     &__bottom-left {
         position: absolute;
-        top: 70%;
+        bottom: 0;
         left: 0;
-        width: 30%;
-        height: 30%;
+        width: var(--hero-media-w);
+        height: var(--hero-media-h);
         transform-origin: bottom left;
     }
 
     &__bottom-right {
         position: absolute;
-        top: 70%;
+        bottom: 0;
         right: 0;
-        width: 70%;
-        height: 30%;
+        width: calc(100% - var(--hero-media-w));
+        height: var(--hero-media-h);
         transform-origin: top right;
         z-index: 1;
         background-color: map.get($colors, 'brand');
@@ -61,7 +65,7 @@
         position: absolute;
         display: block;
         top: 0;
-        left: 30%;
+        left: var(--hero-media-w);
         z-index: 3;
     }
 
@@ -73,7 +77,7 @@
         transform-origin: right;
         position: absolute;
         display: block;
-        top: calc(70% - $line-width);
+        bottom: var(--hero-media-h);
         z-index: 3;
     }
 
@@ -101,6 +105,18 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+        }
+    }
+
+    // Mobile: portrait (4:5) media box and a title sized to fit the space left
+    // next to it (the word "barbecho" is ~3.6em wide).
+    @include resp-max($breakpoint-sm) {
+        --hero-media-w: 32vw;
+        --hero-media-h: min(calc(var(--hero-media-w) * 5 / 4), 30dvh);
+
+        &__title {
+            font-size: calc((100vw - var(--hero-media-w) - #{map.get($spacings, 'sm')}) / 3.6);
+            padding-left: map.get($spacings, 'xs');
         }
     }
 }

@@ -21,7 +21,7 @@ $thumbnail_id = $args['thumbnail_id'];
             ?>
             <div class="hero__thumbnail js-hero-thumbnail">
                 <?php if ( $is_video ) : ?>
-                    <video src="<?php echo esc_url( $att_url ); ?>" autoplay muted loop playsinline class="miniatura-video" style="max-width:100%; height:auto;"></video>
+                    <video src="<?php echo esc_url( $att_url ); ?>" autoplay muted loop playsinline class="miniatura-video"></video>
                 <?php else : ?>
                     <?php
                     echo wp_get_attachment_image( $thumbnail_id, 'medium', false, array( 'class' => 'miniatura-imagen' ) );

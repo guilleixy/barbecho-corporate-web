@@ -133,6 +133,22 @@
     }
 }
 
+@include resp-max($breakpoint-sm) {
+    .news-card {
+        // The fixed 5/4 ratio overflows when the content stacks in a narrow card
+        aspect-ratio: auto;
+        width: 100%;
+
+        &__link {
+            gap: map.get($spacings, 'sm');
+        }
+
+        &__title {
+            font-size: map.get(map.get($font-sizes, 'xl'), 'font-size') * 1px;
+        }
+    }
+}
+
 .news-archive-section {
     margin: 15dvh 0;
     &__grid {
@@ -154,6 +170,12 @@
     @include resp-max($breakpoint-sm) {
         &__grid {
             grid-template-columns: 1fr;
+            gap: map.get($spacings, 'md');
+            padding-inline: var(--page-gutter);
+
+            .news-card:not(:nth-child(odd)) {
+                margin-top: 0;
+            }
         }
     }
 }

@@ -121,7 +121,6 @@ if (lineHorizontal) {
   }, 0.1);
 
   intro.to(bottomLeft, {
-    top: 0,
     left: 0,
     width: `calc(100% - ${headerLogoWidth})`,
     height: '100%',
