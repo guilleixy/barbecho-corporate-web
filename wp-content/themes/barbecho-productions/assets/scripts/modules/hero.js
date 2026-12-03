@@ -176,6 +176,30 @@ const animateClaimSection = () => {
 
   const state = { position: 0 };
 
+  const texts = Array.from(section.querySelectorAll('.js-claim-text'));
+  const textPoints = [0.2, 0.55];
+
+  gsap.set(texts, { autoAlpha: 0, y: 30 });
+
+  const toggleTexts = (progress) => {
+    texts.forEach((text, index) => {
+      const visible = progress >= (textPoints[index] ?? 1);
+
+      if (text.dataset.visible === String(visible)) {
+        return;
+      }
+
+      text.dataset.visible = visible;
+      gsap.to(text, {
+        autoAlpha: visible ? 1 : 0,
+        y: visible ? 0 : 30,
+        duration: 0.6,
+        ease: 'power2.out',
+        overwrite: true,
+      });
+    });
+  };
+
   render(0);
 
   const headerOffset = parseFloat(window.getComputedStyle(document.querySelector('main')).marginTop) || 0;
@@ -186,6 +210,7 @@ const animateClaimSection = () => {
     end: '+=300%',
     pin: true,
     onUpdate: (trigger) => {
+      toggleTexts(trigger.progress);
       gsap.to(state, {
         position: trigger.progress * lastIndex,
         duration: 0.35,

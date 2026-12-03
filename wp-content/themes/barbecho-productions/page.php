@@ -17,25 +17,25 @@ $featured_projects = get_field('featured-projects');
     <section class="claim-section">
         <div class="claim-section__pin js-claim-pin">
         <div class="claim-section__content">
-            <h2 class="text-6xl claim-section__title">Hacemos cine</h2>
-            <article>
-                <p>
-                    Lorem ipsum dolor sit amet consectetur adipiscing elit turpis pulvinar quisque senectus, quam lobortis massa proin leo at volutpat suspendisse class habitasse.
-                </p>
-            </article>
-            <article>
-                <p>
-                    Tempor vehicula tincidunt et phasellus viverra quam penatibus ullamcorper eget nam, laoreet volutpat ridiculus placerat parturient augue mollis magna varius cubilia.
-                </p>
-            </article>
+            <h2 class="text-8xl claim-section__title js-stop-motion">Hacemos cine</h2>
+            <div class="claim-section__texts">
+                <article class="claim-section__text js-claim-text text-xl">
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipiscing elit turpis pulvinar quisque senectus, quam lobortis massa proin leo at volutpat suspendisse class habitasse.
+                    </p>
+                </article>
+                <article class="claim-section__text js-claim-text text-xl">
+                    <p>
+                        Tempor vehicula tincidunt et phasellus viverra quam penatibus ullamcorper eget nam, laoreet volutpat ridiculus placerat parturient augue mollis magna varius cubilia.
+                    </p>
+                </article>
+            </div>
         </div>
         <div class="claim-section__images">
             <?php
             $making_of_zorro_uri = get_template_directory_uri() . '/img/making-of-zorro';
             $making_of_zorro_dir = get_template_directory() . '/img/making-of-zorro';
             $making_of_zorro_frames = glob($making_of_zorro_dir . '/*.png');
-            // Etapas de la animación: bocetos blancos -> rellenos rojos -> zorro final.
-            // El 28 es un contorno blanco, así que se agrupa con los bocetos.
             $making_of_zorro_stages = [
                 'sketch' => array_merge(range(1, 13), [28]),
                 'final'  => [29],
