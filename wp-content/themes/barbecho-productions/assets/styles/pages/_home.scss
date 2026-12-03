@@ -7,9 +7,7 @@
 .claim-section {
     background-color: map.get($colors, 'background');
     color: map.get($colors, 'base');
-    min-height: 100vh;
     position: relative;
-    display: flex;
     &__content {
         width: 50%;
         h2 {
@@ -23,6 +21,12 @@
     }
 }
 
+.claim-section__pin {
+    min-height: calc(100dvh - $header-height);
+    display: flex;
+    background-color: map.get($colors, 'background');
+}
+
 .claim-section__image {
     position: absolute;
     inset: 0;
@@ -30,10 +34,6 @@
     height: 100%;
     object-fit: contain;
     opacity: 0;
-}
-
-.claim-section__image--active {
-    opacity: 1;
 }
 
 .claim-section-end {

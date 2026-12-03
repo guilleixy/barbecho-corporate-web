@@ -15,6 +15,7 @@ $featured_projects = get_field('featured-projects');
     ])
     ?>
     <section class="claim-section">
+        <div class="claim-section__pin js-claim-pin">
         <div class="claim-section__content">
             <h2 class="text-6xl claim-section__title">Hacemos cine</h2>
             <article>
@@ -33,18 +34,40 @@ $featured_projects = get_field('featured-projects');
             $making_of_zorro_uri = get_template_directory_uri() . '/img/making-of-zorro';
             $making_of_zorro_dir = get_template_directory() . '/img/making-of-zorro';
             $making_of_zorro_frames = glob($making_of_zorro_dir . '/*.png');
-            usort($making_of_zorro_frames, function ($left, $right) {
+            // Etapas de la animación: bocetos blancos -> rellenos rojos -> zorro final.
+            // El 28 es un contorno blanco, así que se agrupa con los bocetos.
+            $making_of_zorro_stages = [
+                'sketch' => array_merge(range(1, 13), [28]),
+                'final'  => [29],
+            ];
+            $making_of_zorro_order = ['sketch' => 0, 'fill' => 1, 'final' => 2];
+            $get_zorro_stage = function ($frame) use ($making_of_zorro_stages) {
+                $number = intval(pathinfo($frame, PATHINFO_FILENAME));
+                foreach ($making_of_zorro_stages as $stage => $numbers) {
+                    if (in_array($number, $numbers, true)) {
+                        return $stage;
+                    }
+                }
+                return 'fill';
+            };
+            usort($making_of_zorro_frames, function ($left, $right) use ($get_zorro_stage, $making_of_zorro_order) {
+                $stage_diff = $making_of_zorro_order[$get_zorro_stage($left)] <=> $making_of_zorro_order[$get_zorro_stage($right)];
+                if ($stage_diff !== 0) {
+                    return $stage_diff;
+                }
                 return intval(pathinfo($left, PATHINFO_FILENAME)) <=> intval(pathinfo($right, PATHINFO_FILENAME));
             });
             foreach ($making_of_zorro_frames as $making_of_zorro_frame) :
             ?>
                 <img
                     class="claim-section__image"
+                    data-stage="<?php echo esc_attr($get_zorro_stage($making_of_zorro_frame)); ?>"
                     src="<?php echo esc_url($making_of_zorro_uri . '/' . rawurlencode(basename($making_of_zorro_frame))); ?>"
                     alt=""
                     loading="eager"
                 >
             <?php endforeach; ?>
+        </div>
         </div>
     </section>
     <div class="claim-section-end">

@@ -136,87 +136,65 @@ const animateClaimSection = () => {
     return;
   }
 
+  const pinTarget = section.querySelector('.js-claim-pin');
   const images = Array.from(section.querySelectorAll('.claim-section__image'));
 
-  if (!images.length) {
+  if (!pinTarget || !images.length) {
     return;
   }
 
-  gsap.set(images, { opacity: 0 });
+  const lastIndex = images.length - 1;
+  const firstFillIndex = Math.max(0, images.findIndex((image) => image.dataset.stage === 'fill'));
+  const finalIndex = images.findIndex((image) => image.dataset.stage === 'final');
+  const sketchFadeSteps = 4;
+  const clamp = (value) => Math.min(1, Math.max(0, value));
+
   images.forEach((image, index) => {
-    gsap.set(image, { zIndex: index + 1 });
+    image.style.zIndex = index + 1;
   });
 
+  const render = (position) => {
+    const finalProgress = finalIndex === -1 ? 0 : clamp(position - (finalIndex - 1));
+
+    images.forEach((image, index) => {
+      const appear = clamp(position - (index - 1));
+      let opacity = appear;
+
+      if (image.dataset.stage === 'sketch') {
+        opacity = appear * (1 - clamp((position - firstFillIndex) / sketchFadeSteps));
+      } else if (image.dataset.stage === 'fill' && finalProgress >= 1) {
+        opacity = 0;
+      }
+
+      if (image.dataset.opacity === String(opacity)) {
+        return;
+      }
+
+      image.dataset.opacity = opacity;
+      image.style.opacity = opacity;
+    });
+  };
+
+  const state = { position: 0 };
+
+  render(0);
+
+  const headerOffset = parseFloat(window.getComputedStyle(document.querySelector('main')).marginTop) || 0;
+
   ScrollTrigger.create({
-      trigger: section,
-      start: 'top top',
-      end: '+=300%',
-      pin: true,
-      scrub: true,
-      onEnter: () => {
-        gsap.set(images, { opacity: 0 });
-        gsap.set(images[0], { opacity: 1 });
-        images.forEach((image, index) => {
-          image.classList.toggle('claim-section__image--active', index === 0);
-        });
-      },
-      onEnterBack: () => {
-        gsap.set(images, { opacity: 0 });
-        gsap.set(images[0], { opacity: 1 });
-        images.forEach((image, index) => {
-          image.classList.toggle('claim-section__image--active', index === 0);
-        });
-      },
-      onLeaveBack: () => {
-        gsap.set(images, { opacity: 0 });
-        images.forEach((image) => {
-          image.classList.remove('claim-section__image--active');
-        });
-      },
-      onUpdate: (trigger) => {
-        const position = trigger.progress * (images.length - 1);
-        const lowerIndex = Math.floor(position);
-        const upperIndex = Math.ceil(position);
-        const interpolation = position - lowerIndex;
-        const isLastFrame = lowerIndex === images.length - 1;
-        const isFinalTransition = upperIndex === images.length - 1 && !isLastFrame;
-        const maxVisibleImages = 16;
-
-        images.forEach((image, index) => {
-          let opacity = 0;
-
-          if (isLastFrame) {
-            opacity = index === lowerIndex ? 1 : 0;
-          } else if (isFinalTransition) {
-            const oldestVisibleIndex = Math.max(
-              0,
-              lowerIndex - maxVisibleImages + 1
-            );
-
-            if (index >= oldestVisibleIndex && index <= lowerIndex) {
-              opacity = 1 - interpolation;
-            } else if (index === upperIndex) {
-              opacity = interpolation;
-            }
-          } else {
-            const oldestVisibleIndex = Math.max(
-              0,
-              lowerIndex - maxVisibleImages + 1
-            );
-
-            if (index >= oldestVisibleIndex && index < lowerIndex) {
-              opacity = 1;
-            } else if (index === lowerIndex) {
-              opacity = 1;
-            } else if (index === upperIndex) {
-              opacity = interpolation;
-            }
-          }
-
-          gsap.set(image, { opacity });
-          image.classList.toggle('claim-section__image--active', opacity > 0);
-        });
-      },
+    trigger: pinTarget,
+    start: `top ${headerOffset}px`,
+    end: '+=300%',
+    pin: true,
+    onUpdate: (trigger) => {
+      gsap.to(state, {
+        position: trigger.progress * lastIndex,
+        duration: 0.35,
+        ease: 'power2.out',
+        overwrite: true,
+        onUpdate: () => render(state.position),
+      });
+    },
   });
 }
 
