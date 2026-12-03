@@ -89,11 +89,6 @@ $featured_projects = get_field('featured-projects');
                     $thumbnail = get_field('thumbnail')
                 ?>
                 <article class="project-showcase">
-                    <div>
-                        <div class="projects-section__vertical-line">
-
-                        </div>
-                    </div>
                     <h4 class="project-showcase__title text-3xl">
                         <?php the_title(); ?>
                     </h4>
@@ -118,6 +113,7 @@ $featured_projects = get_field('featured-projects');
                             </div>
                         </div>
                     <?php endif; ?>
+                    <a class="project-showcase__more" href="<?php the_permalink(); ?>">Ver más</a>
                 </article>
             <?php endforeach; ?>
             <?php wp_reset_postdata();?>

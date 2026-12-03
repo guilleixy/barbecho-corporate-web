@@ -2,8 +2,6 @@
 @use '../config/' as *;
 
 .hero {
-    // The media box keeps a 16:9 ratio and scales with the viewport (limited by
-    // width and height), so the grid never gets distorted on any screen.
     --hero-media-h: clamp(110px, min(12.5vw, 32dvh), 260px);
     --hero-media-w: calc(var(--hero-media-h) * 16 / 9);
     height: calc(100dvh - $header-height);
@@ -108,8 +106,6 @@
         }
     }
 
-    // Mobile: portrait (4:5) media box and a title sized to fit the space left
-    // next to it (the word "barbecho" is ~3.6em wide).
     @include resp-max($breakpoint-sm) {
         --hero-media-w: 32vw;
         --hero-media-h: min(calc(var(--hero-media-w) * 5 / 4), 30dvh);

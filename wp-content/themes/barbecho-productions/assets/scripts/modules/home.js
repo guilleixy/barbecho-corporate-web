@@ -19,6 +19,7 @@ const initClaimSectionEnd = () => {
 const animateProjectShowcase = (project) => {
   const title = project.querySelector('.project-showcase__title');
   const thumbnail = project.querySelector('.project-showcase__thumbnail__wrapper');
+  const more = project.querySelector('.project-showcase__more');
 
   if (!title || !thumbnail) {
     return;
@@ -28,40 +29,26 @@ const animateProjectShowcase = (project) => {
 
   gsap.set(thumbnail, { scale: reducedScale, transformOrigin: "center center" });
   gsap.set(title, { xPercent: -105 });
+  if (more) gsap.set(more, { xPercent: 105 });
 
-  const transitionTimeline = gsap.timeline({
+  const timeline = gsap.timeline({
+    defaults: { ease: 'none' },
     scrollTrigger: {
       trigger: project,
       start: 'center center',
-      end: '+=20%',
+      end: '+=100%',
       pin: true,
-      scrub: 0.25,
+      scrub: 1,
     },
   });
 
-  transitionTimeline.to(thumbnail, {
-    scale: 1,
-    duration: 0.25,
-    ease: 'power3.out',
-  }, 0);
+  timeline.to(thumbnail, { scale: 1, duration: 0.3, ease: 'power2.out' }, 0);
+  timeline.to(title, { xPercent: 0, duration: 0.4, ease: 'power2.out' }, 0);
+  if (more) timeline.to(more, { xPercent: 0, duration: 0.4, ease: 'power2.out' }, 0);
 
-  transitionTimeline.to(title, {
-    xPercent: 0,
-    duration: 0.3,
-    ease: 'power3.out',
-  }, 0.1);
-
-  transitionTimeline.to(title, {
-    xPercent: -105,
-    duration: 0.25,
-    ease: 'power3.in',
-  }, 0.75);
-
-  transitionTimeline.to(thumbnail, {
-    scale: reducedScale,
-    duration: 0.25,
-    ease: 'power3.in',
-  }, 0.85);
+  timeline.to(title, { xPercent: -105, duration: 0.2, ease: 'power2.in' }, 0.8);
+  if (more) timeline.to(more, { xPercent: 105, duration: 0.2, ease: 'power2.in' }, 0.8);
+  timeline.to(thumbnail, { scale: reducedScale, duration: 0.3, ease: 'power2.in' }, 0.7);
 }
 
 export const initHome = () => {
@@ -70,5 +57,5 @@ export const initHome = () => {
   }
 
   initClaimSectionEnd()
-  gsap.utils.toArray('.project-showcase').forEach(animateProjectShowcase)
+  gsap.utils.toArray('.project-showcase').forEach(animateProjectShowcase);
 }

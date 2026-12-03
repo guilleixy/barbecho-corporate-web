@@ -47,7 +47,6 @@
             }
         }
 
-        // The frames are absolutely positioned, so the container needs its own height
         &__images {
             flex: 1 1 auto;
             min-height: 45dvh;
@@ -66,8 +65,6 @@
 
 .claim-section-end {
     clip-path: polygon(0 0, 100% 0, 100% 0%, 0 100%);
-    // Overlap the previous section by 1px so sub-pixel rounding (pin spacer)
-    // can't leave a red seam of the body background between them.
     margin-top: -1px;
     background-color: map.get($colors, 'background');
     min-height: 70vh;
@@ -80,11 +77,15 @@
 }
 
 .projects-showcase-section {
+    --showcase-img-w: clamp(280px, min(42dvw, 90dvh), 1400px);
+    --showcase-img-h: calc(var(--showcase-img-w) * 9 / 16);
+    --showcase-height: calc(var(--showcase-img-h) + 14rem);
     margin-top: 30dvh;
     min-height: 100vh;
+    overflow-x: clip;
 
     .project-showcase {
-        height: 40dvh;
+        height: var(--showcase-height);
         position: relative;
         .project-showcase__title {
             background-color: map.get($colors, 'base');
@@ -92,6 +93,22 @@
             padding: map.get($spacings, 'sm') map.get($spacings, 'md');
             top: 50%;
             transform: translateY(-50%);
+            z-index: 2;
+        }
+        .project-showcase__more {
+            background-color: map.get($colors, 'base');
+            color: inherit;
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: map.get($spacings, 'sm') map.get($spacings, 'md');
+            font-family: $header-font-family;
+            @include font-size(map.get(map.get($font-sizes, '3xl'), 'font-size'));
+            line-height: map.get(map.get($font-sizes, '3xl'), 'line-height');
+            white-space: nowrap;
+            text-decoration: none;
+            z-index: 2;
         }
         .project-showcase__thumbnail {
             height: 100%;
@@ -102,8 +119,7 @@
             .project-showcase__thumbnail__wrapper {
                 overflow: hidden;
                 aspect-ratio: 16 / 9;
-                // min / valor // max
-                width: clamp(280px, 30dvw, 1200px);
+                width: var(--showcase-img-w);
                 position: relative;
                 flex-shrink: 0;
                 flex-grow: 0;
@@ -123,6 +139,7 @@
 
 @include resp-max($breakpoint-sm) {
     .projects-showcase-section {
+        --showcase-img-w: calc(100vw - 4 * var(--page-gutter));
         margin-top: 15dvh;
         min-height: 0;
 
@@ -133,22 +150,23 @@
         }
 
         .project-showcase {
-            height: auto;
-            margin-bottom: map.get($spacings, 'md');
 
-            // Stays vertically centered (as on desktop), above the thumbnail
             .project-showcase__title {
-                z-index: 1;
                 font-size: 1.5rem;
                 padding: map.get($spacings, 'xs') map.get($spacings, 'sm');
             }
 
-            .project-showcase__thumbnail {
-                height: auto;
+            .project-showcase__more {
+                top: calc(50% + var(--showcase-img-h) / 2 + #{map.get($spacings, 'xs')});
+                right: calc(2 * var(--page-gutter));
+                transform: none;
+                padding: map.get($spacings, 'xs') map.get($spacings, 'sm');
+                font-size: 1.25rem;
+                background-color: transparent;
+            }
 
-                .project-showcase__thumbnail__wrapper {
-                    width: calc(100% - 2 * var(--page-gutter));
-                }
+            .project-showcase__thumbnail .project-showcase__thumbnail__wrapper {
+                width: var(--showcase-img-w);
             }
         }
     }
