@@ -1,0 +1,75 @@
+name: Deploy a InfinityFree
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Evita dos despliegues FTP simultáneos sobre el mismo servidor
+concurrency:
+  group: deploy-infinityfree
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      THEME_DIR: wp-content/themes/barbecho-productions
+      PLUGIN_DIR: wp-content/plugins/barbecho-extra-fields
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ env.THEME_DIR }}/package-lock.json
+
+      - name: Instalar dependencias y compilar assets
+        working-directory: ${{ env.THEME_DIR }}
+        run: |
+          npm ci
+          npm run build
+
+      - name: Comprobar que el build es válido
+        working-directory: ${{ env.THEME_DIR }}
+        run: |
+          test -s js/scripts.min.js
+          grep -q "Theme Name:" style.css
+
+      - name: Desplegar tema
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          local-dir: ${{ env.THEME_DIR }}/
+          server-dir: ${{ secrets.FTP_REMOTE_ROOT }}/wp-content/themes/barbecho-productions/
+          state-name: .ftp-deploy-sync-state.json
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/.vite-build/**
+            **/*.map
+            AGENTS.md
+            README.md
+            LICENSE.txt
+            vite.config.js
+            package.json
+            package-lock.json
+
+      - name: Desplegar plugin barbecho-extra-fields
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          local-dir: ${{ env.PLUGIN_DIR }}/
+          server-dir: ${{ secrets.FTP_REMOTE_ROOT }}/wp-content/plugins/barbecho-extra-fields/
+          state-name: .ftp-deploy-sync-state.json
+          exclude: |
+            **/.git*
+            **/.git*/**
