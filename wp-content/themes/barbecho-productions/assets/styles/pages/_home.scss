@@ -8,11 +8,23 @@
     background-color: map.get($colors, 'background');
     color: map.get($colors, 'base');
     position: relative;
+    &__title {
+        margin-bottom: map.get($spacings, 'md');
+    }
     &__content {
         width: 50%;
+        padding: map.get($spacings, 'md');
         h2 {
             z-index: 2;
         }
+    }
+    &__texts {
+        display: flex;
+        flex-direction: column;
+        gap: map.get($spacings, 'md');
+    }
+    &__text {
+        font-weight: 300;
     }
     &__images {
         width: 50%;
@@ -74,6 +86,10 @@
     img {
         position: absolute;
     }
+}
+
+.projects-showcase-section__title {
+    padding-inline: map.get($spacings, 'md');
 }
 
 .projects-showcase-section {

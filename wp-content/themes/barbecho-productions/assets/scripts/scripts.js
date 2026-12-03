@@ -5,7 +5,7 @@ import { initHome } from "./modules/home"
 import { initContact } from "./modules/contact";
 
 initMenu();
-initAnimations();
 initHero();
 initHome();
 initContact();
+initAnimations();
