@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
@@ -35,6 +35,23 @@ function addBlockEntries(entries, extension, outputDirectory) {
     }
 }
 
+// WordPress identifica el tema por la cabecera de style.css, que el minificador elimina
+function restoreThemeHeader(stylesheet) {
+    const source = readFileSync(resolve(themeRoot, 'assets/styles/style.scss'), 'utf8');
+    const header = source.match(/\/\*!([\s\S]*?)\*\//);
+
+    if (!header || !header[1].includes('Theme Name:')) {
+        throw new Error('No se encontró la cabecera del tema en assets/styles/style.scss');
+    }
+
+    const css = readFileSync(stylesheet, 'utf8');
+
+    if (!css.includes('Theme Name:')) {
+        writeFileSync(stylesheet, `/*!${header[1]}*/
+${css}`);
+    }
+}
+
 function publishThemeAssets() {
     return {
         name: 'publish-theme-assets',
@@ -45,6 +62,10 @@ function publishThemeAssets() {
 
                 mkdirSync(dirname(destination), { recursive: true });
                 copyFileSync(source, destination);
+
+                if (output.fileName === 'style.css') {
+                    restoreThemeHeader(destination);
+                }
             }
         },
         closeBundle() {
