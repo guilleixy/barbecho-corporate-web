@@ -87,14 +87,14 @@
     > li::after {
         content: "/";
         position: absolute;
-        right: 103%;
+        right: calc(100% + 0.1em);
         pointer-events: none;
         transition: all 0.25s ease-in-out;
     }
 
 
     > li:hover::after {
-        right: -15%;
+        right: -0.4em;
     }
 
     > .current-menu-item > a,
