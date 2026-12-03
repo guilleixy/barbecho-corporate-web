@@ -34,32 +34,70 @@
 		position: absolute;
 		bottom: 0;
 	}
+	display: flex;
+	align-items: flex-end;
+	justify-content: flex-end;
+
 	.header__navigation {
-	    display: flex;
-		width: 100%;
+		display: flex;
 		height: 100%;
 		align-items: flex-end;
 		justify-content: flex-end;
 		nav {
-		    padding-right: map.get($spacings, 'xs');
+			padding-right: map.get($spacings, 'xs');
 		}
-		@include resp-max($breakpoint-nav) {
+	}
+
+	&__logo-wrap {
+		order: 2;
+		font-family: $header-font-family;
+		width: var(--header-logo-width);
+		padding-left: map.get($spacings, 'xs');
+		&:hover a {
+			text-decoration: none;
+		}
+	}
+
+	@include resp-max($breakpoint-nav) {
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 map.get($spacings, 'xs');
+
+		&:before {
 			display: none;
-			position: fixed;
-			left: 0;
-			top: 0;
-			width: 100%;
-			height: 100%;
-			background-color: map.get($colors, 'brand');
-			nav {
-			}
 		}
-		&__logo{
-		    font-family: $header-font-family;
-		    width: var(--header-logo-width);
-			padding-left: map.get($spacings, 'xs');
-			&:hover a{
-			    text-decoration: none;
+
+		&__logo-wrap {
+			order: 0;
+			width: auto;
+			padding-left: 0;
+			position: relative;
+			z-index: 2;
+		}
+
+		.nav-burger {
+			order: 1;
+		}
+
+		.header__navigation {
+			position: fixed;
+			inset: 0;
+			height: 100dvh;
+			z-index: 1;
+			align-items: center;
+			justify-content: center;
+			background-color: map.get($colors, 'brand');
+			opacity: 0;
+			visibility: hidden;
+			transition: opacity $animation-speed $animation, visibility $animation-speed $animation;
+
+			&.open {
+				opacity: 1;
+				visibility: visible;
+			}
+
+			nav {
+				padding: 0;
 			}
 		}
 	}

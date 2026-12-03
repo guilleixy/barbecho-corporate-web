@@ -7,9 +7,17 @@
 
 .nav-burger {
     position: relative;
-    float: right;
+    display: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
     transition: all $animation-speed $animation;
     z-index: 2;
+
+    @include resp-max($breakpoint-nav) {
+        display: block;
+    }
 }
 
 .nav-burger__line {
@@ -96,8 +104,13 @@
     }
 
     @include resp-max($breakpoint-nav) {
-        ul {
-            list-style: none;
+        flex-direction: column;
+        align-items: center;
+        gap: map.get($spacings, 'sm');
+        text-align: center;
+
+        > li {
+            margin-left: 0;
         }
     }
 }
