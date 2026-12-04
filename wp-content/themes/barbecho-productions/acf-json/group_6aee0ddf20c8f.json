@@ -33,9 +33,9 @@
     "location": [
         [
             {
-                "param": "page",
+                "param": "page_type",
                 "operator": "==",
-                "value": "11"
+                "value": "front_page"
             }
         ]
     ],
