@@ -82,7 +82,7 @@ $featured_projects = get_field('featured-projects');
     </div>
     <?php if ($featured_projects) : ?>
         <section class="projects-showcase-section">
-            <h2 class="projects-showcase-section__title text-5xl with-leading-slash js-stop-motion" data-stop-motion-speed="2">Proyectos destacados</h3>
+            <h2 class="projects-showcase-section__title text-5xl with-leading-slash js-stop-motion" data-stop-motion-speed="2">Proyectos destacados</h2>
             <?php foreach ( $featured_projects as $post ) : ?>
                 <?php
                     setup_postdata( $post );
