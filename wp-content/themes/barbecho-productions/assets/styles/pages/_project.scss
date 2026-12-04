@@ -1,0 +1,183 @@
+@use "sass:map";
+@use '../config' as *;
+
+.project__header {
+    background-color: map.get($colors, 'brand');
+    color: map.get($colors, 'background');
+}
+
+.project__header-inner {
+    padding: map.get($spacings, 'xs') map.get($spacings, 'lg') 0;
+
+    @include resp-max($breakpoint-sm) {
+        padding-inline: var(--page-gutter);
+    }
+}
+
+.project__categories {
+    min-height: map.get($spacings, 'sm');
+    font-size: map.get(map.get($font-sizes, 'xs'), 'font-size') * 1px;
+    text-transform: uppercase;
+}
+
+.project__title {
+    margin: 0;
+    font-family: $header-font-family;
+    font-size: clamp(2.5rem, 7vw, 5.25rem);
+    line-height: 1.1;
+}
+
+.project-trailer {
+    position: relative;
+    height: calc(100dvh - $header-height);
+    min-height: 20rem;
+    overflow: hidden;
+    background-color: map.get($colors, 'background');
+    border-bottom: $line-width solid map.get($colors, 'brand');
+
+    @include resp-max($breakpoint-sm) {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+}
+
+.project-trailer__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.45);
+    transition: filter 0.4s ease;
+}
+
+.project-trailer__button {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: map.get($colors, 'base');
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+        .project-trailer__clapper-stick {
+            transform: rotate(0);
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid map.get($colors, 'base');
+        outline-offset: -0.5rem;
+    }
+}
+
+.project-trailer:has(.project-trailer__button:hover) .project-trailer__image,
+.project-trailer:has(.project-trailer__button:focus-visible) .project-trailer__image {
+    filter: brightness(0.6);
+}
+
+.project-trailer__clapper {
+    width: clamp(9rem, 16vw, 15rem);
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+}
+
+.project-trailer__clapper-stick {
+    transform-box: view-box;
+    transform-origin: 10px 120px;
+    transform: rotate(-22deg);
+    // Matches GSAP's power4.out used by the contact clapper
+    transition: transform 0.15s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.project-trailer__clapper-text {
+    fill: currentColor;
+    stroke: none;
+    font-family: $header-font-family;
+    font-size: 40px;
+}
+
+.project-trailer__iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.project-related {
+    padding: map.get($spacings, 'xl') map.get($spacings, 'lg');
+    background-color: map.get($colors, 'brand');
+    color: map.get($colors, 'background');
+
+    @include resp-max($breakpoint-sm) {
+        padding: map.get($spacings, 'lg') var(--page-gutter);
+    }
+}
+
+.project-related__title {
+    margin: 0 0 map.get($spacings, 'sm');
+    font-family: $base-font-family;
+    font-weight: 300;
+}
+
+.project-related__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: map.get($spacings, 'xs');
+
+    @include resp-max($breakpoint-md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include resp-max($breakpoint-sm) {
+        grid-template-columns: 1fr;
+        gap: map.get($spacings, 'sm');
+    }
+}
+
+.project-card {
+    min-width: 0;
+}
+
+.project-card__link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+        .project-card__thumbnail img {
+            transform: scale(1.05);
+        }
+    }
+}
+
+.project-card__title {
+    margin: 0 0 0.25em;
+    overflow: hidden;
+    font-family: $base-font-family;
+    font-weight: 400;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.project-card__thumbnail {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: map.get($colors, 'background');
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+}
