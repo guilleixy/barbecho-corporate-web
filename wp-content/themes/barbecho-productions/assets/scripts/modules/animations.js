@@ -35,6 +35,7 @@ const pick = (value) => (Array.isArray(value) ? gsap.utils.random(value[0], valu
 const initStopMotion = () => {
   gsap.utils.toArray('.js-stop-motion').forEach((element) => {
     const split = SplitText.create(element, { type: 'chars' });
+    const speed = parseFloat(element.dataset.stopMotionSpeed) || 1;
 
     gsap.set(split.chars, { display: 'inline-block', autoAlpha: 0 });
 
@@ -47,7 +48,7 @@ const initStopMotion = () => {
     });
 
     split.chars.forEach((char, index) => {
-      let time = index * STOP_MOTION_CHAR_DELAY;
+      let time = (index * STOP_MOTION_CHAR_DELAY) / speed;
 
       STOP_MOTION_FRAMES.forEach((frame) => {
         timeline.set(
@@ -55,7 +56,7 @@ const initStopMotion = () => {
           { rotation: pick(frame.rotation), scale: pick(frame.scale), autoAlpha: 1 },
           time
         );
-        time += pick(STOP_MOTION_FRAME_TIME);
+        time += pick(STOP_MOTION_FRAME_TIME) / speed;
       });
     });
   });
